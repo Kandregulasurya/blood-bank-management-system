@@ -13,9 +13,12 @@ const app = express();
 
 app.use(express.json());
 
+// Reflect the request origin so the API works from localhost and from any
+// deployed frontend. If you want a strict allow-list, replace `origin: true`
+// with an array such as [process.env.FRONTEND_URL, "http://localhost:5173"].
 app.use(
   cors({
-    origin: "http://localhost:5173", // or 3000
+    origin: true,
     credentials: true,
   })
 );

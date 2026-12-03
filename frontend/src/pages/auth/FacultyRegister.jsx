@@ -1,3 +1,4 @@
+import { BACKEND_URL } from "../../utils/api";
 "use client";
 import { useState } from "react";
 import toast from "react-hot-toast";
@@ -305,7 +306,7 @@ export default function FacilityRegisterForm() {
     };
 
     // **YOUR TARGET URL**
-    const API_URL = "http://localhost:5000/api/auth/register";
+    const API_URL = `${BACKEND_URL}/api/auth/register`;
 
     console.log("Submitting Data to Backend:", submissionPayload); // Use the new payload
 

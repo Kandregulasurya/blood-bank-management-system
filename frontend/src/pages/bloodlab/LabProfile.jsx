@@ -1,3 +1,4 @@
+import { BACKEND_URL } from "../../utils/api";
 import { useEffect, useState, useCallback } from "react";
 import axios from "axios";
 import { toast, Toaster } from "react-hot-toast";
@@ -20,7 +21,7 @@ import {
 } from "lucide-react";
 
 // NOTE: Using localStorage and hardcoded URL for API connection as per previous context.
-const API_BASE_URL = "http://localhost:5000/api";
+const API_BASE_URL = `${BACKEND_URL}/api`;
 
 // Define a default structured object for operating hours
 const defaultOperatingHours = {

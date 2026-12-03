@@ -1,3 +1,4 @@
+import { BACKEND_URL } from "../../utils/api";
 import { useState, useEffect } from "react";
 import { Outlet, useNavigate, useLocation } from "react-router-dom";
 import {
@@ -146,7 +147,7 @@ const DashboardLayout = ({ userRole = "donor" }) => {
       
       while (attempt < maxRetries) {
         try {
-          const res = await fetch("http://localhost:5000/api/auth/profile", {
+          const res = await fetch(`${BACKEND_URL}/api/auth/profile`, {
             headers: { Authorization: `Bearer ${token}` },
           });
 

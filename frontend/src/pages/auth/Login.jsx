@@ -1,3 +1,4 @@
+import { BACKEND_URL } from "../../utils/api";
 "use client";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
@@ -27,7 +28,7 @@ export default function Login() {
     }
 
     try {
-      const res = await fetch("http://localhost:5000/api/auth/login", {
+      const res = await fetch(`${BACKEND_URL}/api/auth/login`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(formData),

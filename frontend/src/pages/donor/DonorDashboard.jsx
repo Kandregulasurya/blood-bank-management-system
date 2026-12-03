@@ -1,3 +1,4 @@
+import { BACKEND_URL } from "../../utils/api";
 import React, { useEffect, useState } from "react";
 import axios from "axios";
 import {
@@ -24,7 +25,7 @@ import {
 } from "lucide-react";
 import { toast } from "react-hot-toast";
 
-const API_URL = "http://localhost:5000/api/donor";
+const API_URL = `${BACKEND_URL}/api/donor`;
 
 const DonorDashboard = () => {
   const [dashboard, setDashboard] = useState(null);

@@ -1,3 +1,4 @@
+import { BACKEND_URL } from "../../utils/api";
 import { useState, useEffect } from "react";
 import { 
   Users, 
@@ -34,7 +35,7 @@ const AdminDashboard = () => {
 
       console.log("🔄 Fetching admin dashboard stats...");
       
-      const res = await fetch("http://localhost:5000/api/admin/dashboard", {
+      const res = await fetch(`${BACKEND_URL}/api/admin/dashboard`, {
         headers: { 
           Authorization: `Bearer ${token}`,
           'Content-Type': 'application/json'

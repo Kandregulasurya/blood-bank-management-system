@@ -1,3 +1,4 @@
+import { BACKEND_URL } from "../../utils/api";
 import { useEffect, useState } from "react";
 import {
   Building2,
@@ -41,7 +42,7 @@ const HospitalDashboard = () => {
         }
 
         // Fetch hospital profile
-        const profileRes = await fetch("http://localhost:5000/api/facility/profile", {
+        const profileRes = await fetch(`${BACKEND_URL}/api/facility/profile`, {
           headers: { Authorization: `Bearer ${token}` },
         });
 
@@ -61,12 +62,12 @@ const HospitalDashboard = () => {
         }
 
         // Fetch blood stock
-        const stockRes = await axios.get("http://localhost:5000/api/hospital/blood/stock", {
+        const stockRes = await axios.get(`${BACKEND_URL}/api/hospital/blood/stock`, {
           headers: { Authorization: `Bearer ${token}` },
         });
 
         // Fetch blood requests
-        const requestsRes = await axios.get("http://localhost:5000/api/hospital/blood/requests", {
+        const requestsRes = await axios.get(`${BACKEND_URL}/api/hospital/blood/requests`, {
           headers: { Authorization: `Bearer ${token}` },
         });
 

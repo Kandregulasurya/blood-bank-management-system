@@ -1,3 +1,4 @@
+import { BACKEND_URL } from "../../utils/api";
 import { useEffect, useState } from "react";
 import axios from "axios";
 import { toast } from "react-hot-toast";
@@ -20,7 +21,7 @@ const HospitalBloodStock = () => {
       setLoading(true);
       const token = localStorage.getItem("token");
       // In HospitalBloodStock component, change the API call:
-const res = await axios.get("http://localhost:5000/api/hospital/blood/stock", {
+const res = await axios.get(`${BACKEND_URL}/api/hospital/blood/stock`, {
   headers: { Authorization: `Bearer ${token}` },
 });
       

@@ -17,6 +17,7 @@ A full-stack **MERN** (MongoDB, Express, React, Node.js) web application that co
 - [Environment Variables](#-environment-variables)
 - [Create the Admin Account](#-create-the-admin-account)
 - [Running the App](#-running-the-app)
+- [Deployment (Render + GitHub)](#-deployment-render--github)
 - [User Roles & Workflows](#-user-roles--workflows)
 - [API Reference](#-api-reference)
 - [Database Models](#-database-models)
@@ -263,13 +264,26 @@ PORT=5000
 
 > ⚠️ **Never commit `.env`.** It is already ignored by `.gitignore`.
 
-Optional frontend file — `frontend/.env`:
+### Frontend variables — `frontend/.env` (optional)
 
 ```env
+# Where the frontend should call the API.
+# Local development:
+VITE_API_URL=http://localhost:5000
+
+# Website name shown in the header (optional):
 VITE_WEBSITE_NAME=BBMS
 ```
 
-If omitted, the UI falls back to `BBMS`.
+The production value is already committed in **`frontend/.env.production`**:
+
+```env
+VITE_API_URL=https://blood-bank-management-system-0d24.onrender.com
+```
+
+> ⚠️ Vite bakes environment variables into the build **at build time**. If you change `VITE_API_URL` on your hosting provider, you must **redeploy** the frontend.
+>
+> All API calls now go through one file: `frontend/src/utils/api.js`. Change the backend URL in one place (env var) and every page follows.
 
 ---
 
@@ -329,6 +343,71 @@ Open the URL shown in the terminal (usually **http://localhost:5173**).
 | `frontend` | `npm run build`     | Production build            |
 | `frontend` | `npm run preview`   | Preview production build    |
 | `frontend` | `npm run lint`      | Run ESLint                  |
+
+---
+
+## ☁️ Deployment (Render + GitHub)
+
+This project is deployed in two parts:
+
+| Part     | Host   | URL                                                          |
+| -------- | ------ | ------------------------------------------------------------ |
+| Backend  | Render | `https://blood-bank-management-system-0d24.onrender.com`     |
+| Frontend | Render / Vercel / Netlify | your frontend URL                            |
+
+### How the frontend talks to the backend
+
+Every API call now reads a single value from `frontend/src/utils/api.js`:
+
+```js
+const rawUrl = import.meta.env.VITE_API_URL || "http://localhost:5000";
+export const BACKEND_URL = rawUrl.replace(/\/+$/, "");
+```
+
+- **Local development:** no variable set → uses `http://localhost:5000`.
+- **Production:** `frontend/.env.production` sets
+  `VITE_API_URL=https://blood-bank-management-system-0d24.onrender.com`.
+- The backend now reflects the request origin in CORS (`origin: true`), so the
+  deployed frontend is allowed to call it.
+
+### Deploy the backend on Render
+
+1. Create a **Web Service** and connect this GitHub repo.
+2. Set **Root Directory** to `backend`.
+3. **Build Command:** `npm install`
+4. **Start Command:** `npm start`
+5. Add environment variables:
+   - `MONGO_URI` → your MongoDB Atlas connection string
+   - `JWT_SECRET` → a long random string
+   - `PORT` → leave unset; Render provides it automatically
+6. Deploy and confirm `https://<your-service>.onrender.com/api/doc` returns Swagger UI.
+
+> Free Render services sleep after inactivity, so the first request may take ~30–60 seconds.
+
+### Deploy the frontend on Render
+
+1. Create a **Static Site** and connect the same repo.
+2. **Root Directory:** `frontend`
+3. **Build Command:** `npm run build`
+4. **Publish Directory:** `dist`
+5. Add environment variable (optional, `frontend/.env.production` already has it):
+   `VITE_API_URL=https://blood-bank-management-system-0d24.onrender.com`
+6. Add a rewrite rule so client-side routing works:
+   - **Source:** `/*`
+   - **Destination:** `/index.html`
+7. Deploy, then open the frontend URL and test login/register.
+
+> Same flow works on **Vercel** or **Netlify**: root `frontend`, build `npm run build`, output `dist`, and the `/*` → `/index.html` rewrite.
+
+### Push updates to GitHub
+
+```bash
+git add .
+git commit -m "connect frontend to deployed backend"
+git push
+```
+
+Render redeploys automatically on every push if **Auto-Deploy** is enabled.
 
 ---
 
@@ -561,7 +640,6 @@ http://localhost:5000/api/doc
 
 ## 🗺 Roadmap / Known Limitations
 
-- Frontend API URLs are hardcoded instead of using one environment variable
 - Some `react-hooks/exhaustive-deps` ESLint warnings (non-blocking)
 - Password reset is not implemented
 - Some dashboard metrics are placeholders

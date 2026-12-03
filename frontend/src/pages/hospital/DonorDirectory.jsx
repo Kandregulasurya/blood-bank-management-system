@@ -1,3 +1,4 @@
+import { BACKEND_URL } from "../../utils/api";
 import { useState, useEffect } from "react";
 import axios from "axios";
 import { toast } from "react-hot-toast";
@@ -53,7 +54,7 @@ const DonorDirectory = () => {
       });
 
       const res = await axios.get(
-        `http://localhost:5000/api/hospital/donors?${queryParams}`,
+        `${BACKEND_URL}/api/hospital/donors?${queryParams}`,
         { headers: { Authorization: `Bearer ${token}` } }
       );
 
@@ -85,7 +86,7 @@ const DonorDirectory = () => {
     try {
       const token = localStorage.getItem("token");
       await axios.post(
-        `http://localhost:5000/api/hospital/donors/${donorId}/contact`,
+        `${BACKEND_URL}/api/hospital/donors/${donorId}/contact`,
         {},
         { headers: { Authorization: `Bearer ${token}` } }
       );
